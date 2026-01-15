@@ -1,13 +1,7 @@
-;;; $Id$
-;;;
-;;; For now this is just for testing during development, and isn't
-;;; loadable via ASDF trickery.
+(defpackage :simple-rgb/test
+  (:use :cl :simple-rgb :lift))
 
-(asdf:oos 'asdf:load-op :simple-rgb)
-(asdf:oos 'asdf:load-op :lift)
-(use-package :simple-rgb)
-(use-package :lift)
-
+(in-package :simple-rgb/test)
 
 (deftestsuite rgb-tests () ())
 

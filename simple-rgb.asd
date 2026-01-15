@@ -34,7 +34,16 @@
   :version "0.01"
   :maintainer "William S. Annis <wm.annis@gmail.com>"
   :licence "MIT"
+  :in-order-to ((test-op (test-op "simple-rgb/test")))
   :description "simple manipulation of {X|HT}ML RGB values"
 
   :components ((:file "package")
                (:file "rgb" :depends-on ("package"))))
+
+(asdf:defsystem "simple-rgb/test"
+  :depends-on (:simple-rgb :lift)
+  :components ((:file "test-rgb"))
+  :perform (test-op (o s)
+             (let ((result (uiop:symbol-call :lift :run-tests
+                                             :suite (find-symbol "RGB-TESTS" :simple-rgb/test))))
+               (uiop:symbol-call :lift :describe-test-result result t))))
